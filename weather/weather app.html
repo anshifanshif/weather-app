@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            height: 500px;
+            width: 800px;
+            margin-left: 250px;
+            margin-top: 50px;
+            border-radius: 5px;
+            background: linear-gradient(right, darkblue, lightblue);
+            background: radial-gradient(circle, rgb(249, 247, 247), rgb(26, 3, 143)); 
+        }
+        h1 {
+            font-size: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 240px;
+            margin-top: 30px;
+            font-weight: bolder;
+        }
+        input {
+            height: 40px;
+            width: 230px;
+            margin-left: 200px;
+            border: 2px solid;
+            border-radius: 20px;
+            padding-left: 15px;
+        }
+        .ac {
+            border: 3px solid darkblue;
+            width: 250px;
+            height: 350px;
+            margin-left: 20px;
+            margin-top: 10px;
+            border-radius: 30px;
+        }
+        .ad {
+            border: 3px solid darkblue;
+            width: 250px;
+            height: 350px;
+            margin-top: 10px;
+            border-radius: 30px;
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            margin-right: 200px;
+        }
+        h2 {
+            margin-left: 530px;
+            position: absolute;
+            top: 200px;
+            font-size: 45px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        h3 {
+            position: absolute;
+            left: 830px;
+            top: 330px;
+            font-size: 30px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        .bi-cloud-haze2-fill {
+            font-size: 90px;
+            color: rgb(235, 224, 224);
+            position: absolute;
+            top: 90px;
+            left: 870px;
+        }
+        .PP {
+            font-size: 60px;
+            position: absolute;
+            top: 310px;
+            left: 300px;
+            text-align: center;
+        }
+        .pb {
+            font-size: 60px;
+            position: absolute;
+            top: 310px;
+            left: 600px;
+            color: white;
+            text-align: center;
+        }
+        button {
+            height: 35px;
+            width: 40px;
+            position: absolute;
+            background-color: rgb(37, 216, 37);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .bii {
+            font-weight: bolder;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1 class="text-dark">Weather in</h1>
+    <input id="input" type="text" placeholder="What City?">
+    <button onclick="searchvalue()"><i class="bii bi-search"></i></button>
+    
+    <div class="row container-">
+        <div class="col container-xxl">
+            <img src="/image/day img.jpg" alt="Day Weather" class="ac">
+            <p class="PP"></p>
+        </div>
+        <div class="col me-5 container-xxl">
+            <img src="/image/night img.jpg" alt="Night Weather" class="ad">
+            <p class="pb"></p>
+        </div>
+        <div class="col ms-5 container-xxl">
+            <h2>WEATHER <br>APP</h2>
+            <i class="bi bi-cloud-haze2-fill"></i>
+        </div>
+    </div>
+
+    <script>
+        
+        const apiKey = "5abc8ce1c6a9b02dc4a66df639597a7f"; 
+        
+        let display = document.getElementById("input");
+        let dayTemp = document.querySelector(".PP"); 
+        let nightTemp = document.querySelector(".pb"); 
+        let title = document.querySelector("h2"); 
+
+        async function searchvalue() {
+            const city = display.value.trim("5abc8ce1c6a9b02dc4a66df639597a7f");
+            
+            if (!city) {
+                  alert("please enter a city")
+                return;
+            }
+
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try {
+                const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`);
+                
+                if (!response.ok) {
+                    throw new Error("City not found. Please check your spelling.");
+                }
+                
+                const data = await response.json(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`);
+                
+                const tempMax = Math.round(data.main.temp_max);
+                const tempMin = Math.round(data.main.temp_min);
+                const description = data.weather[0].description; 
+                const cityName = data.name;
+
+                dayTemp.innerHTML = `${tempMax}°C <br><span style="font-size:25px; color:black;"></span>`;
+                nightTemp.innerHTML = `${tempMin}°C <br><span style="font-size:25px; color:white;"></span>`;
+                
+                title.innerHTML = `${cityName.toUpperCase()} <br> <span style="font-size:25px;">${description}</span>`;
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="/js/bootstrap.js"></script>
+</body>
+</html>
